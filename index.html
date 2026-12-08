@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발표 자료 목록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#0b0b0b;--mute:#4a524e;--g:#00a86b;--gd:#007a4e;--line:#e3e7e5;--card:#f6faf8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04140d;--ink:#e8f3ec;--mute:#a6b8ae;--gd:#3ccf94;--line:#163024;--card:#0a2016}}
+:root[data-theme="dark"]{--bg:#04140d;--ink:#e8f3ec;--mute:#a6b8ae;--gd:#3ccf94;--line:#163024;--card:#0a2016}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:720px;margin:0 auto;padding:40px 16px 56px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 8px;font-weight:800}
+.sub{margin:0 0 28px;color:var(--mute)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+li{border:2px solid var(--g);border-radius:10px;background:var(--card)}
+a.deck{display:flex;gap:14px;align-items:center;padding:16px 18px;color:inherit;text-decoration:none;min-height:44px}
+a.deck:hover .t{color:var(--gd)}
+a:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px;border-radius:8px}
+.n{flex:0 0 auto;font-weight:800;font-size:22px;color:var(--gd);font-variant-numeric:tabular-nums}
+.t{font-weight:800;font-size:19px;line-height:1.35}
+.d{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-top:2px}
+.script{display:block;border-top:1px solid var(--line);padding:10px 18px;font-size:14px;color:var(--gd);text-decoration:none;min-height:44px;line-height:24px}
+.script:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+  <h1>발표 자료</h1>
+  <p class="sub">제목을 누르면 슬라이드가 열립니다. 아래 버튼이나 ← → 키로 넘기면 됩니다.</p>
+  <ol>
+    <li>
+      <a class="deck" href="01.What%20is%20RTOS.html"><span class="n">01</span><span class="t">What is RTOS<span class="d">실시간 운영체제의 개념과 스케줄링</span></span></a>
+      <a class="script" href="https://github.com/kbg8146/html-pt-study/blob/main/01.What%20is%20RTOS%20-%20대본.md">대본 보기 →</a>
+    </li>
+    <li>
+      <a class="deck" href="02.OpenCV로%20화면%20속%20물체%20찾기.html"><span class="n">02</span><span class="t">OpenCV로 화면 속 물체 찾기<span class="d">색으로 물체를 찾고 위치를 구하는 방법</span></span></a>
+      <a class="script" href="https://github.com/kbg8146/html-pt-study/blob/main/02.OpenCV로%20화면%20속%20물체%20찾기%20-%20대본.md">대본 보기 →</a>
+    </li>
+    <li>
+      <a class="deck" href="03.YOLO로%20물체%20알아보기.html"><span class="n">03</span><span class="t">YOLO로 물체 알아보기<span class="d">인공지능으로 무엇이 어디 있는지 찾기</span></span></a>
+      <a class="script" href="https://github.com/kbg8146/html-pt-study/blob/main/03.YOLO로%20물체%20알아보기%20-%20대본.md">대본 보기 →</a>
+    </li>
+    <li>
+      <a class="deck" href="04.WPF와%20MVVM.html"><span class="n">04</span><span class="t">WPF와 MVVM<span class="d">윈도우 화면 만들기와 바인딩, 역할 나누기</span></span></a>
+      <a class="script" href="https://github.com/kbg8146/html-pt-study/blob/main/04.WPF와%20MVVM%20-%20대본.md">대본 보기 →</a>
+    </li>
+  </ol>
+</main>
+</body>
+</html>
