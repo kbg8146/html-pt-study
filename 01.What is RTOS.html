@@ -31,7 +31,8 @@ button.chip:hover{border-color:var(--muted)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .stage{overflow-y:auto;padding-block:32px}
 .slide{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
-.deck:not(.ready) #slides>.slide~.slide{display:none}
+.deck:not(.ready) #slides>.slide~.slide{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.deck:not(.ready) .nav{display:none}
 .deck.ready .slide{display:none}
 .deck.ready .slide.cur{display:flex}
 .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--accent)}

@@ -19,11 +19,13 @@
   --code:#0d1f17;--codeink:#d9f2e4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk","Noto Sans KR",system-ui,sans-serif;overflow:hidden}
-.deck{display:flex;height:calc(100dvh - 64px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.js,.js body{height:100%}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk","Noto Sans KR",system-ui,sans-serif}
+.js body{overflow:hidden}
+.js .deck{display:flex;height:calc(100dvh - 64px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:32px 16px;display:flex;flex-direction:column;gap:22px}
+.slide{padding:32px 16px;display:flex;flex-direction:column;gap:22px;border-bottom:1px solid var(--line)}
+.js .slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;border-bottom:0}
 .slide>*{width:100%;max-width:1000px;margin-inline:auto}
 .no{font-size:13px;color:var(--gd);font-weight:600}
 h1{font-size:clamp(36px,5.4vw,52px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
@@ -32,7 +34,7 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:2px 0 0;font-weight:8
 .body.one{grid-template-columns:minmax(0,1fr)}
 ul{margin:0;padding-left:1.1em;font-size:18px;line-height:1.7}li{margin:.5em 0}li b{color:var(--gd)}
 .pic{background:var(--g);border-radius:8px;padding:clamp(12px,2vw,22px);color:#fff}
-.pic svg{display:block;width:100%;height:auto}
+.pic svg{display:block;width:100%;height:auto;max-height:70vh}
 .cap{font-size:13px;margin-top:8px;color:#eafff4}
 pre{margin:14px 0 0;background:var(--code);color:var(--codeink);border-radius:6px;padding:12px 14px;font:14px/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;overflow-x:auto}
 pre i{color:#7fd8a8;font-style:normal}
@@ -54,7 +56,8 @@ pre i{color:#7fd8a8;font-style:normal}
 .cover{justify-content:center;min-height:58vh}
 .cover .body{flex:0}
 .sub{font-size:19px;color:var(--mute);margin:14px 0 0;max-width:34em;line-height:1.6}
-nav{height:64px;display:flex;align-items:center;gap:10px;padding:0 16px;border-top:1px solid var(--line)}
+nav{height:64px;display:none;align-items:center;gap:10px;padding:0 16px;border-top:1px solid var(--line)}
+.js nav{display:flex}
 nav button{min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:2px solid var(--g);background:transparent;color:var(--ink);font:600 15px/1 inherit;cursor:pointer}
 nav button:hover{background:var(--g);color:#fff}
 nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
@@ -67,6 +70,7 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
 @media(max-width:600px){ul,.lead,.sum{font-size:16px}nav{gap:6px}nav button{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <main class="deck" id="deck">
