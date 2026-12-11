@@ -53,12 +53,6 @@ pre i{color:#7fd8a8;font-style:normal}
 .card.alt{border-color:#e7a3b6}
 .card h3{margin:0 0 6px;font-size:19px}
 .card ul{font-size:17px}
-.tblwrap{overflow-x:auto}
-.cmp{width:100%;min-width:480px;border-collapse:collapse;font-size:17px}
-.cmp th,.cmp td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
-.cmp th{font-size:13px;color:var(--mute);font-weight:600}
-.cmp tr.hl td{background:color-mix(in srgb,var(--g) 14%,transparent);font-weight:700}
-.cmp tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--g)}
 .qa{display:grid;gap:12px}
 .qa div{border-left:4px solid var(--g);padding:4px 0 4px 14px}
 .qa p{margin:2px 0 0;font-size:16px;color:var(--mute)}
@@ -88,7 +82,7 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
   <div class="body">
     <div>
       <h1>WPF와 MVVM</h1>
-      <p class="sub">윈도우 프로그램 화면을 만드는 WPF, 그리고 코드를 깔끔하게 나누는 MVVM을 간단한 카운터 예제로 알아봅니다.</p>
+      <p class="sub">윈도우 화면 도구 WPF와, 코드를 나누는 방법 MVVM을 카운터 예제로 알아봅니다.</p>
     </div>
     <div class="pic">
       <svg viewBox="0 0 400 250" role="img" aria-label="숫자 3과 +1 버튼이 있는 카운터 프로그램 창">
@@ -110,13 +104,15 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
   <div class="body">
     <div>
       <ul>
-        <li>WPF는 Microsoft가 만든, <b>윈도우 PC용 프로그램의 화면을 만드는 도구</b>입니다.</li>
-        <li>화면의 겉모습은 <b>XAML</b>로, 버튼을 눌렀을 때 할 일 같은 동작은 <b>C#</b>으로 나눠서 씁니다.</li>
-        <li>공장 장비 화면, 회사 업무 프로그램, 증권·의료 프로그램처럼 <b>윈도우 PC에서 데이터를 많이 보여 주는 프로그램</b>에서 많이 씁니다.</li>
+        <li><b>W</b>indows <b>P</b>resentation <b>F</b>oundation의 줄임말입니다.</li>
+        <li>Microsoft의 <b>윈도우 화면(UI) 프레임워크</b>입니다.</li>
+        <li>겉모습은 <b>XAML</b>, 동작은 <b>C#</b>으로 씁니다. (웹의 HTML + JavaScript)</li>
+        <li><b>.NET</b> 위에서 실행되고, <b>윈도우 전용</b>입니다.</li>
       </ul>
+      <p class="note">주로 쓰는 곳: 공장 장비 화면, 회사 업무 프로그램</p>
     </div>
     <div class="pic">
-      <svg viewBox="0 0 420 200" role="img" aria-label="XAML은 겉모습, C#은 동작을 맡아 하나의 프로그램 창이 되는 그림">
+      <svg viewBox="0 0 420 240" role="img" aria-label="XAML은 겉모습, C#은 동작을 맡아 하나의 프로그램 창이 되고, 그 아래에서 .NET이 실행을 맡는 그림">
         <rect x="10" y="20" width="150" height="70" rx="8" fill="#04140d"/>
         <text x="26" y="50" fill="#ffd6e0" font-size="18" font-weight="800">XAML</text>
         <text x="26" y="74" fill="#cfe9db" font-size="13">화면 겉모습</text>
@@ -129,30 +125,10 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
         <text x="316" y="116" fill="#0b0b0b" font-size="40" font-weight="800" text-anchor="middle">3</text>
         <rect x="276" y="128" width="80" height="26" rx="5" fill="#00a86b"/>
         <text x="316" y="146" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">+1</text>
+        <rect x="10" y="194" width="400" height="38" rx="8" fill="#04140d" stroke="#3ddc84" stroke-width="2"/>
+        <text x="210" y="218" fill="#fff" font-size="14" font-weight="700" text-anchor="middle"><tspan fill="#3ddc84">.NET</tspan>  C# 코드를 실행해 주는 바탕</text>
       </svg>
-      <div class="cap">겉모습(XAML)과 동작(C#)이 합쳐져 프로그램이 됩니다</div>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
-  <div><div class="no">다른 기술과 비교</div><h2>Java, JavaScript와는 무엇이 다를까요</h2></div>
-  <div class="body one">
-    <div>
-      <p class="lead">Java, JavaScript, C#은 <b style="color:var(--gd)">언어</b>이고, WPF는 C#으로 화면을 만드는 <b style="color:var(--gd)">도구</b>입니다. 그래서 "언어 + 화면 도구" 짝으로 비교하면 쉽습니다.</p>
-      <div class="tblwrap"><table class="cmp">
-        <thead><tr><th>언어</th><th>화면 도구</th><th>만드는 것</th></tr></thead>
-        <tbody>
-          <tr class="hl"><td>C#</td><td>WPF</td><td>윈도우 PC 프로그램</td></tr>
-          <tr><td>Java</td><td>Swing, JavaFX</td><td>PC 프로그램 (윈도우·맥·리눅스)</td></tr>
-          <tr><td>Kotlin, Java</td><td>Android</td><td>안드로이드 앱</td></tr>
-          <tr><td>JavaScript</td><td>HTML + React, Vue</td><td>웹페이지</td></tr>
-        </tbody>
-      </table></div>
-      <div class="two" style="margin-top:16px">
-        <div class="card"><h3>WPF</h3><ul><li><b>XAML</b>이 화면 모양을 맡고</li><li><b>C#</b>이 동작을 맡습니다</li></ul></div>
-        <div class="card alt"><h3>웹</h3><ul><li><b>HTML·CSS</b>가 화면 모양을 맡고</li><li><b>JavaScript</b>가 동작을 맡습니다</li></ul></div>
-      </div>
+      <div class="cap">겉모습(XAML)과 동작(C#)이 합쳐지고, .NET 위에서 실행됩니다</div>
     </div>
   </div>
 </section>
@@ -162,14 +138,13 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
   <div class="body">
     <div>
       <ul>
-        <li>XAML은 웹페이지를 만드는 HTML처럼 <b>태그로 화면을 그리는 언어</b>입니다.</li>
-        <li>글자를 놓으려면 <b>TextBlock</b>, 버튼을 놓으려면 <b>Button</b>처럼 부품 이름을 적습니다. 이런 화면 부품을 <b>컨트롤</b>이라고 합니다.</li>
+        <li>HTML처럼 <b>태그로 화면을 그리는 언어</b>입니다.</li>
+        <li>화면 부품은 <b>컨트롤</b>이라고 합니다. (TextBlock, Button…)</li>
       </ul>
 <pre>&lt;StackPanel&gt;
   &lt;TextBlock Text="3" FontSize="40"/&gt;   <i>&lt;!-- 글자 --&gt;</i>
   &lt;Button Content="+1"/&gt;               <i>&lt;!-- 버튼 --&gt;</i>
 &lt;/StackPanel&gt;</pre>
-      <p class="note">이렇게 적기만 하면 오른쪽 같은 화면이 만들어집니다.</p>
     </div>
     <div class="pic">
       <svg viewBox="0 0 400 230" role="img" aria-label="TextBlock은 숫자 3, Button은 +1 버튼으로 그려진 창">
@@ -191,10 +166,9 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
   <div class="body">
     <div>
       <ul>
-        <li>버튼과 글자를 어디에 놓을지는 <b>레이아웃 패널</b>이라는 판으로 정합니다.</li>
-        <li><b>StackPanel</b>은 부품을 <b>차례로 쌓습니다</b>. 위에서 아래로, 또는 왼쪽에서 오른쪽으로 놓습니다.</li>
-        <li><b>Grid</b>는 화면을 <b>표처럼 칸으로 나누고</b>, 부품마다 몇 번째 줄, 몇 번째 칸에 둘지 정합니다.</li>
-        <li>실제 프로그램은 이런 판을 여러 겹 겹쳐서 화면을 만듭니다.</li>
+        <li>부품 위치는 <b>레이아웃 패널</b>이 정합니다.</li>
+        <li><b>StackPanel</b>: 차례로 쌓기</li>
+        <li><b>Grid</b>: 표처럼 칸 나누기</li>
       </ul>
     </div>
     <div class="pic">
@@ -219,12 +193,12 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
   <div class="body">
     <div>
       <ul>
-        <li>WPF에서 <b>가장 중요한 기능</b>이 바인딩입니다.</li>
-        <li>화면의 글자를 직접 "3"이라고 적는 대신, <b>"Count라는 값을 보여 줘"</b>라고 줄을 이어 둡니다.</li>
-        <li>그러면 화면은 늘 <b>Count 값을 따라</b> 보여 줍니다. 값이 4가 되면 화면도 4가 됩니다.</li>
+        <li>값과 줄로 이어 두면 <b>화면이 값을 따라갑니다</b>.</li>
+        <li><b>DataContext</b>: 값을 찾아올 객체 (보통 ViewModel)</li>
+        <li><b>OneWay</b>: 값 → 화면 / <b>TwoWay</b>: 입력도 값으로</li>
       </ul>
-<pre><i>&lt;!-- Count 값을 보여 줘 --&gt;</i>
-&lt;TextBlock Text="{Binding Count}"/&gt;</pre>
+<pre>&lt;TextBlock Text="{Binding Count}"/&gt;
+&lt;TextBox Text="{Binding Name, Mode=TwoWay}"/&gt;</pre>
     </div>
     <div class="pic">
       <svg viewBox="0 0 420 200" role="img" aria-label="화면의 숫자와 Count 값이 바인딩 줄로 이어진 그림">
@@ -233,7 +207,7 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
         <text x="90" y="128" fill="#0b0b0b" font-size="52" font-weight="800" text-anchor="middle">3</text>
         <text x="90" y="190" fill="#eafff4" font-size="12" text-anchor="middle">화면</text>
         <rect x="260" y="60" width="150" height="80" rx="8" fill="#04140d" stroke="#fff" stroke-width="2"/>
-        <text x="335" y="86" fill="#a6b8ae" font-size="12" text-anchor="middle">값</text>
+        <text x="335" y="86" fill="#a6b8ae" font-size="11" text-anchor="middle">DataContext = ViewModel</text>
         <text x="335" y="118" fill="#fff" font-size="20" font-weight="800" text-anchor="middle">Count = 3</text>
         <line x1="178" y1="100" x2="252" y2="100" stroke="#ffd6e0" stroke-width="3"/>
         <path d="M186 93L176 100L186 107M244 93L254 100L244 107" fill="none" stroke="#ffd6e0" stroke-width="3"/>
@@ -249,9 +223,9 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
   <div class="body">
     <div>
       <ul>
-        <li>가장 쉬운 방법은 버튼 클릭 코드 안에서 <b>계산도 하고, 화면 글자도 직접 바꾸는 것</b>입니다.</li>
-        <li>처음엔 편하지만, 화면이 바뀌면 코드도 같이 고쳐야 하고, 기능이 늘수록 <b>점점 엉킵니다</b>.</li>
-        <li>화면 없이는 계산이 맞는지 <b>따로 시험해 보기도 어렵습니다</b>.</li>
+        <li>버튼 클릭 코드(<b>코드 비하인드</b>)에서 계산도, 화면 변경도 다 합니다.</li>
+        <li>기능이 늘수록 <b>엉킵니다</b>.</li>
+        <li>화면 없이 <b>시험하기 어렵습니다</b>.</li>
       </ul>
 <pre>void Button_Click(...)
 {
@@ -279,10 +253,11 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
   <div class="body">
     <div>
       <ul>
-        <li><b>View</b>는 손님이 보는 <b>식당 홀</b>입니다. 화면만 맡습니다.</li>
-        <li><b>Model</b>은 <b>주방</b>입니다. 데이터와 규칙을 맡습니다.</li>
-        <li><b>ViewModel</b>은 홀과 주방을 잇는 <b>직원</b>입니다. 화면에 보여 줄 값과 버튼을 눌렀을 때 할 일을 준비합니다.</li>
-        <li>중요한 점은 <b>ViewModel이 화면을 모른다</b>는 것입니다. 값만 바꿔 두면 화면은 바인딩으로 따라옵니다.</li>
+        <li><b>M</b>odel-<b>V</b>iew-<b>V</b>iew<b>M</b>odel의 줄임말입니다.</li>
+        <li><b>View</b>: 화면 (식당 홀)</li>
+        <li><b>ViewModel</b>: 보여 줄 값, 버튼 동작 (직원)</li>
+        <li><b>Model</b>: 데이터, 규칙 (주방)</li>
+        <li>핵심: <b>ViewModel은 View를 모릅니다</b>. 연결은 바인딩이 합니다. (<b>MVC</b>와 다른 점)</li>
       </ul>
     </div>
     <div class="pic">
@@ -307,13 +282,13 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
     <div>
       <div class="trio">
         <div class="card"><h3>View (XAML)</h3>
-          <ul><li>숫자 글자와 [+1] 버튼이 있는 화면</li><li>계산은 하지 않고, 바인딩으로 연결만 합니다</li></ul></div>
+          <ul><li>숫자와 [+1] 버튼</li><li>계산 없이 바인딩만</li></ul></div>
         <div class="card alt"><h3>ViewModel (C#)</h3>
-          <ul><li><b>Count</b>: 화면에 보여 줄 숫자</li><li><b>IncreaseCommand</b>: 버튼을 누르면 할 일</li></ul></div>
+          <ul><li><b>Count</b>: 보여 줄 숫자</li><li><b>IncreaseCommand</b>: 버튼 동작</li></ul></div>
         <div class="card"><h3>Model (C#)</h3>
-          <ul><li>숫자를 저장하고 "1 더하기" 규칙을 가진 부분</li><li>파일 저장, 장비 통신 같은 실제 일도 여기 들어갑니다</li></ul></div>
+          <ul><li>데이터와 비즈니스 로직</li><li>예: 파일 저장, 장비 통신</li></ul></div>
       </div>
-      <p class="note">카운터처럼 아주 작은 예제에서는 Model이 거의 비어 있기도 합니다. 프로그램이 커질수록 Model이 중요해집니다.</p>
+      <p class="note">작은 예제에서는 Model이 거의 비어 있습니다.</p>
     </div>
   </div>
 </section>
@@ -323,9 +298,9 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
   <div class="body">
     <div>
       <ul>
-        <li>ViewModel은 <b>값만 바꿉니다</b>. 화면 글자를 직접 건드리지 않습니다.</li>
-        <li>대신 값이 바뀔 때마다 <b>"Count가 바뀌었어요"</b> 하고 알립니다. 이 약속의 이름이 <b>INotifyPropertyChanged</b>입니다.</li>
-        <li>바인딩은 이 알림을 듣고 <b>화면을 스스로 다시 그립니다</b>.</li>
+        <li>ViewModel은 <b>값만 바꾸고</b> "바뀌었어요" 하고 알립니다.</li>
+        <li>이 약속이 <b>INotifyPropertyChanged</b>입니다.</li>
+        <li>바인딩이 알림을 듣고 <b>화면을 다시 그립니다</b>.</li>
       </ul>
     </div>
     <div class="pic">
@@ -351,15 +326,77 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
   <div><div class="no">커맨드</div><h2>버튼 클릭도 바인딩으로 연결합니다</h2></div>
   <div class="body one">
     <div>
-      <p class="lead">버튼에 ViewModel의 동작을 줄로 이어 둡니다. 이렇게 연결된 동작을 <b style="color:var(--gd)">커맨드</b>라고 합니다.</p>
+      <p class="lead">버튼에 이어 둔 ViewModel의 동작을 <b style="color:var(--gd)">커맨드</b>(<b style="color:var(--gd)">ICommand</b>)라고 합니다.</p>
       <div class="steps">
-        <div class="step"><span class="n">View</span><h3>버튼 클릭</h3><p>[+1] 버튼을 누릅니다.</p></div>
-        <div class="step"><span class="n">ViewModel</span><h3>커맨드 실행</h3><p>IncreaseCommand가 실행됩니다.</p></div>
-        <div class="step"><span class="n">ViewModel</span><h3>값 바꾸기</h3><p>Count가 3에서 4가 되고 알림을 보냅니다.</p></div>
-        <div class="step"><span class="n">View</span><h3>화면 갱신</h3><p>바인딩이 화면을 4로 바꿉니다.</p></div>
+        <div class="step"><span class="n">View</span><h3>버튼 클릭</h3><p>[+1] 누름</p></div>
+        <div class="step"><span class="n">ViewModel</span><h3>커맨드 실행</h3><p>IncreaseCommand</p></div>
+        <div class="step"><span class="n">ViewModel</span><h3>값 바꾸기</h3><p>Count 3 → 4, 알림</p></div>
+        <div class="step"><span class="n">View</span><h3>화면 갱신</h3><p>바인딩이 4로 바꿈</p></div>
       </div>
 <pre>&lt;Button Content="+1" Command="{Binding IncreaseCommand}"/&gt;</pre>
-      <p class="note">커맨드는 "지금 눌러도 되는지"도 알려 줄 수 있습니다. 안 되는 상황이면 버튼이 자동으로 흐려집니다.</p>
+      <p class="note"><b>CanExecute</b>로 "지금 눌러도 되는지"도 정할 수 있습니다. 안 되면 버튼이 자동으로 흐려집니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div><div class="no">목록 바인딩</div><h2>목록은 ObservableCollection으로 연결합니다</h2></div>
+  <div class="body">
+    <div>
+      <ul>
+        <li>목록(ListBox)에는 <b>컬렉션</b>을 바인딩합니다.</li>
+        <li><b>List</b>: 추가해도 알림 없음 → <b>화면 그대로</b></li>
+        <li><b>ObservableCollection</b>: 추가·삭제를 알림 → <b>자동 갱신</b></li>      </ul>
+<pre>public ObservableCollection&lt;string&gt; Logs { get; } = new();
+&lt;ListBox ItemsSource="{Binding Logs}"/&gt;</pre>
+    </div>
+    <div class="pic">
+      <svg viewBox="0 0 420 200" role="img" aria-label="List에 기록 3을 추가해도 화면에 안 보이고, ObservableCollection에 추가하면 화면에 바로 보이는 그림">
+        <g fill="#fff" font-size="14" font-weight="700"><text x="10" y="20">List</text><text x="220" y="20">ObservableCollection</text></g>
+        <rect x="10" y="30" width="190" height="160" rx="6" fill="#04140d"/>
+        <rect x="220" y="30" width="190" height="160" rx="6" fill="#04140d"/>
+        <g fill="#cfe9db"><rect x="26" y="46" width="158" height="28" rx="4"/><rect x="26" y="82" width="158" height="28" rx="4"/><rect x="236" y="46" width="158" height="28" rx="4"/><rect x="236" y="82" width="158" height="28" rx="4"/></g>
+        <rect x="236" y="118" width="158" height="28" rx="4" fill="#ffd6e0"/>
+        <rect x="26" y="118" width="158" height="28" rx="4" fill="none" stroke="#6f8279" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <g fill="#04140d" font-size="13" font-weight="700"><text x="38" y="65">기록 1</text><text x="38" y="101">기록 2</text><text x="248" y="65">기록 1</text><text x="248" y="101">기록 2</text><text x="248" y="137">기록 3 ✔</text></g>
+        <text x="38" y="137" fill="#a6b8ae" font-size="12">기록 3 추가… 안 보임</text>
+        <text x="105" y="176" fill="#ffd6e0" font-size="12" font-weight="700" text-anchor="middle">알림 없음</text>
+        <text x="315" y="176" fill="#3ddc84" font-size="12" font-weight="700" text-anchor="middle">추가되면 알림 → 자동 갱신</text>
+      </svg>
+      <div class="cap">같은 "기록 3 추가"도 컬렉션 종류에 따라 결과가 다릅니다</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div><div class="no">스레드</div><h2>다른 스레드에서는 화면을 바로 못 바꿉니다</h2></div>
+  <div class="body">
+    <div>
+      <ul>
+        <li>화면은 <b>UI 스레드</b>에서만 바꿀 수 있습니다.</li>
+        <li><b>백그라운드 스레드</b>에서 바꾸면 <b>에러</b>가 납니다.</li>
+        <li><b>Dispatcher</b>로 UI 스레드에 넘깁니다.</li>
+      </ul>
+<pre><i>// 백그라운드 스레드에서 센서 값을 받은 뒤</i>
+Application.Current.Dispatcher.Invoke(() =&gt;
+    Logs.Add(text));   <i>// UI 스레드에서 실행됨</i></pre>
+    </div>
+    <div class="pic">
+      <svg viewBox="0 0 420 200" role="img" aria-label="백그라운드 스레드에서 화면을 직접 바꾸면 에러가 나고, Dispatcher를 거치면 UI 스레드에서 화면이 갱신되는 그림">
+        <rect x="10" y="14" width="400" height="70" rx="8" fill="#04140d"/>
+        <text x="22" y="32" fill="#a6b8ae" font-size="12">백그라운드 스레드</text>
+        <rect x="24" y="44" width="112" height="30" rx="5" fill="#cfe9db"/><text x="80" y="64" fill="#04140d" font-size="13" font-weight="700" text-anchor="middle">센서 값 읽기</text>
+        <rect x="236" y="44" width="112" height="30" rx="5" fill="#ffd6e0"/><text x="292" y="64" fill="#04140d" font-size="13" font-weight="700" text-anchor="middle">Dispatcher</text>
+        <path d="M140 59H228" stroke="#fff" stroke-width="2.5"/><path d="M222 53L232 59L222 65" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <rect x="10" y="116" width="400" height="70" rx="8" fill="#04140d"/>
+        <text x="22" y="134" fill="#a6b8ae" font-size="12">UI 스레드</text>
+        <rect x="236" y="146" width="112" height="30" rx="5" fill="#3ddc84"/><text x="292" y="166" fill="#04140d" font-size="13" font-weight="700" text-anchor="middle">화면 갱신 ✔</text>
+        <path d="M292 78V140" stroke="#fff" stroke-width="2.5"/><path d="M286 134L292 144L298 134" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <rect x="24" y="146" width="112" height="30" rx="5" fill="#6f8279"/><text x="80" y="166" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">화면 ✕</text>
+        <path d="M80 78V140" stroke="#ff8fa8" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <text x="90" y="105" fill="#ff8fa8" font-size="12" font-weight="700">직접 바꾸면 에러</text>
+      </svg>
+      <div class="cap">화면은 꼭 UI 스레드에서 바꿉니다</div>
     </div>
   </div>
 </section>
@@ -370,9 +407,9 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
     <div>
       <div class="two">
         <div class="card"><h3>좋은 점</h3>
-          <ul><li>화면을 바꿔도 ViewModel 코드는 그대로 둘 수 있습니다.</li><li>화면 없이 ViewModel만 따로 시험해 볼 수 있습니다.</li><li>화면 담당과 기능 담당이 나눠서 일하기 좋습니다.</li><li>어디를 고쳐야 할지 찾기 쉽습니다.</li></ul></div>
+          <ul><li>화면을 바꿔도 ViewModel은 그대로</li><li>ViewModel만 따로 테스트</li><li>화면·기능 나눠서 작업</li></ul></div>
         <div class="card alt"><h3>주의할 점</h3>
-          <ul><li>아주 작은 프로그램에서는 오히려 코드가 늘어납니다.</li><li>처음에는 바인딩이 어떻게 이어지는지 낯섭니다.</li><li>반복되는 코드는 <b>CommunityToolkit.Mvvm</b> 같은 도구로 줄입니다.</li></ul></div>
+          <ul><li>작은 프로그램엔 코드가 늘어남</li><li>바인딩 흐름이 처음엔 낯섦</li><li>반복 코드는 <b>CommunityToolkit.Mvvm</b>으로 줄임</li></ul></div>
       </div>
     </div>
   </div>
@@ -382,16 +419,17 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
   <div><div class="no">정리</div><h2>정리하면 이렇습니다</h2></div>
   <div class="body">
     <ul class="sum">
-      <li>WPF는 윈도우 프로그램 화면을 만드는 도구입니다. 화면은 XAML, 동작은 C#으로 씁니다.</li>
-      <li>바인딩으로 화면과 값을 줄로 이어 둡니다.</li>
-      <li>MVVM은 View, ViewModel, Model로 역할을 나눕니다.</li>
-      <li>값이 바뀌면 알림으로 화면이 바뀌고, 버튼은 커맨드로 연결합니다.</li>
+      <li>WPF: 화면은 XAML, 동작은 C#, .NET 위에서 실행</li>
+      <li>바인딩: DataContext의 값과 화면을 이음</li>
+      <li>MVVM: ViewModel은 View를 모름</li>
+      <li>값 INotifyPropertyChanged, 목록 ObservableCollection, 버튼 ICommand</li>
+      <li>다른 스레드에서는 Dispatcher로</li>
     </ul>
     <div class="qa">
-      <div><strong>Q. 요즘도 WPF를 쓰나요?</strong><p>새 기술도 나왔지만, 공장 장비나 회사 업무 프로그램처럼 윈도우 PC에서 쓰는 프로그램은 아직 많이 만듭니다.</p></div>
-      <div><strong>Q. MVVM은 WPF에서만 쓰나요?</strong><p>아닙니다. Vue 같은 웹 도구나 안드로이드 앱에서도 "값이 바뀌면 화면이 따라온다"는 같은 생각을 씁니다.</p></div>
-      <div><strong>Q. 코드가 오히려 길어지지 않나요?</strong><p>작은 프로그램에서는 그렇습니다. 그래서 CommunityToolkit.Mvvm 같은 도구로 반복 코드를 줄입니다.</p></div>
-      <div><strong>Q. 버튼 클릭 코드는 아예 쓰면 안 되나요?</strong><p>쓸 수 있습니다. 포커스 이동처럼 화면에만 관련된 일은 괜찮고, 계산이나 데이터 처리는 ViewModel로 옮깁니다.</p></div>
+      <div><strong>Q. 요즘도 WPF를 쓰나요?</strong><p>윈도우용 장비·업무 프로그램에서 아직 많이 씁니다.</p></div>
+      <div><strong>Q. .NET Framework와 .NET은?</strong><p>Framework는 윈도우 전용 옛 버전, .NET은 여러 OS용 새 버전입니다.</p></div>
+      <div><strong>Q. MVVM은 WPF에서만 쓰나요?</strong><p>아니요. Vue, 안드로이드에서도 씁니다.</p></div>
+      <div><strong>Q. 코드 비하인드는 쓰면 안 되나요?</strong><p>화면 전용 일은 괜찮고, 계산·데이터는 ViewModel로 옮깁니다.</p></div>
     </div>
   </div>
 </section>
@@ -399,7 +437,7 @@ nav button:focus-visible{outline:3px solid #ff8fb0;outline-offset:2px}
 </main>
 <nav>
   <button id="prev" aria-label="이전 슬라이드">←</button>
-  <span id="count">1 / 13</span>
+  <span id="count">1 / 14</span>
   <button id="next" aria-label="다음 슬라이드">→</button>
   <div class="bar"><i id="prog"></i></div>
   <span class="keys">← → 키로 넘기기</span>
